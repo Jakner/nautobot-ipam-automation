@@ -1,0 +1,10 @@
+{
+  "parent": "10.10.0.0/16",
+  "used_prefixes": [
+    {"prefix": "10.10.0.0/24",  "vlan": 100, "description": "mgmt"},
+    {"prefix": "10.10.1.0/24",  "vlan": 110, "description": "web"},
+    {"prefix": "10.10.2.0/24",  "vlan": 120, "description": "app"},
+    {"prefix": "10.10.4.0/24",  "vlan": 140, "description": "db"},
+    {"prefix": "10.10.5.0/24",  "vlan": 150, "description": "backup"}
+  ]
+}
