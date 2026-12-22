@@ -27,6 +27,17 @@ if answer.lower() != "y":
     print("Cancelled.")
     sys.exit(0)
 
+# 3b. desassociar a VLAN dos prefixos que apontam para ela
+resp = requests.get(f"{URL}/ipam/prefixes/", headers=HEADERS, params={"limit": 0})
+resp.raise_for_status()
+vlan_ids = {v["id"] for v in vlans}
+
+for p in resp.json()["results"]:
+    if p.get("vlan") and p["vlan"]["id"] in vlan_ids:
+        r = requests.patch(f"{URL}/ipam/prefixes/{p['id']}/",
+                           headers=HEADERS, json={"vlan": None})
+        print(f"Unlinked VLAN from {p['prefix']}: {r.status_code}")
+
 # 4. apagar uma por uma
 for v in vlans:
     resp = requests.delete(f"{URL}/ipam/vlans/{v['id']}/", headers=HEADERS)
