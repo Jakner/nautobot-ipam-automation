@@ -1,4 +1,5 @@
 .env
 .venv/
 __pycache__/
-NOTES.md.DS_Store
+NOTES.md
+.DS_Store
