@@ -9,4 +9,4 @@
     - name: Configure VLANs on the switch
       cisco.nxos.nxos_vlans:
         config: "{{ vlans }}"
-        state: merged
+        state: overridden

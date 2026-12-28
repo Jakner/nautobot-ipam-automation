@@ -11,7 +11,7 @@ parent_id = resp.json()["results"][0]["id"]
 
 # 2. Pedir ao Nautobot o proximo /24 livre
 
-REQUEST_KEY = "app-loja"
+REQUEST_KEY = "default"
 
 resp = requests.get(f"{URL}/ipam/prefixes/", headers=HEADERS,
                     params={"q": REQUEST_KEY, "limit": 0})
@@ -52,7 +52,7 @@ else:
     resp.raise_for_status()
     used_vlans = [v["vid"] for v in resp.json()["results"]]
 
-    vid = 40
+    vid = 1
     while vid in used_vlans:
         vid += 1
 
@@ -60,9 +60,9 @@ else:
     resp = requests.post(f"{URL}/ipam/vlans/",  
                     headers=HEADERS,
                     json={"vid": vid, 
-                    "name": f"APP_LOJA_{vid}",
+                    "name": f"default",
                     "status": {"name": "Active"},
-                    "description": "VLAN para app-loja"}
+                    "description": "VLAN default para prefixo " + new_prefix["prefix"]}
 )
     resp.raise_for_status()
     vlan_id = resp.json()["id"]
