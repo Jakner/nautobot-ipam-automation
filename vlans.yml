@@ -1,0 +1,12 @@
+- name: configure vlans
+  hosts: nexus
+  gather_facts: false
+
+  vars_files:
+    - vlans.json
+  
+  tasks:
+    - name: Configure VLANs on the switch
+      cisco.nxos.nxos_vlans:
+        config: "{{ vlans }}"
+        state: merged
