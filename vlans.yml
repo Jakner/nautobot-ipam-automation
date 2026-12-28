@@ -10,3 +10,7 @@
       cisco.nxos.nxos_vlans:
         config: "{{ vlans }}"
         state: overridden
+    - name: Save configuration
+      cisco.nxos.nxos_config:
+        save_when: modified
+        
