@@ -14,7 +14,7 @@ Prefixes = [
 for p in Prefixes:
     p["status"] = { "name": "Active"}
     p["namespace"] = { "name": "Global"}
-    resp = requests.post(f"{URL}ipam/prefixes/", headers=HEADERS, json=p)
+    resp = requests.post(f"{URL}/ipam/prefixes/", headers=HEADERS, json=p)
     print(p["prefix"], resp.status_code, resp.text)
 
 
