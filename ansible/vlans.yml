@@ -6,10 +6,24 @@
     - ../vlans.json
   
   tasks:
+    - name: Read Module status
+      cisco.nxos.nxos_command:
+        commands:
+          - show module | include 9000v
+      register: module
+    
+    - name: Stop if the switch is not healthy
+      ansible.builtin.assert:
+        that:
+          - module.stdout[0] is search (' ok')
+        fail_msg: "module 1 is not ok: {{ module.stdout[0] }}"
+        success_msg: "Switch is Healthy"
+      
     - name: Configure VLANs on the switch
       cisco.nxos.nxos_vlans:
         config: "{{ vlans }}"
         state: overridden
+    
     - name: Save configuration
       cisco.nxos.nxos_config:
         save_when: modified
