@@ -1,0 +1,38 @@
+- name: Verify switch matches Nautobot
+  hosts: nexus
+  gather_facts: false
+
+  vars_files:
+   - vlans.json
+
+  tasks:
+    - name:  Compare VLANs without changing anything
+      cisco.nxos.nxos_vlans:
+        config: "{{ vlans }}"
+        state: overridden
+      check_mode: true
+      register: result
+
+    - name: Fail if drift was found
+      ansible.builtin.assert:
+        that:
+          - not result.changed
+        fail_msg: "Drift found: {{ result.commands }}"
+        success_msg: "Switch matches Nautobot"
+
+    - name: Read running and startup config
+      cisco.nxos.nxos_command:
+        commands:
+          - show running-config vlan
+          - show startup-config vlan
+      register: configs
+
+    - name: Fail if the config was not saved
+      vars:
+        running: "{{ configs.stdout_lines[0] | reject ('match', '^!') | list }}"
+        startup: "{{ configs.stdout_lines[1] | reject ('match', '^!') | list }}"
+      ansible.builtin.assert:
+        that:
+          - running == startup
+        fail_msg: "Config NOT saved: {{ running | symmetric_difference(startup) }}"
+        success_msg: "Running config is saved"

@@ -2,6 +2,7 @@ stages:
   - validate
   - plan
   - apply
+  - verify
 
 default:
   tags:
@@ -28,3 +29,9 @@ apply:
   script:
     - ansible-playbook -i hosts.yml vlans.yml -v
   when: manual
+  allow_failure: false
+
+verify:
+  stage: verify
+  script:
+   - ansible-playbook -i hosts.yml verify.yml
