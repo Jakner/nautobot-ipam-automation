@@ -3,7 +3,5 @@ networks:
     vlan_name: APP_PROD
   - key: db-prod
     vlan_name: DB_PROD
-  - key: app
-    vlan_name: APP
   - key: News
     vlan_name: NEWS
