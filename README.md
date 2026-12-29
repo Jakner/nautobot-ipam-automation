@@ -51,24 +51,24 @@ Later the switch was rebuilt from scratch, and the pipeline restored the eight m
 | File | What it does |
 |---|---|
 | `networks.yml` | The list of requested networks |
-| `AllocateMany.py` | Allocates a VLAN, a /24 and a gateway for each request. Re-runs create only what is missing |
-| `ExportVlans.py` | Exports the VLANs from Nautobot to `vlans.json`. Stops if a required VLAN is missing |
-| `hosts.yml` | Ansible inventory |
-| `vlans.yml` | Playbook that configures the VLANs and saves the config |
-| `verify.yml` | Playbook that checks for drift and unsaved config, without changing anything |
+| `scripts/AllocateMany.py` | Allocates a VLAN, a /24 and a gateway for each request. Re-runs create only what is missing |
+| `scripts/ExportVlans.py` | Exports the VLANs from Nautobot to `vlans.json`. Stops if a required VLAN is missing |
+| `ansible/hosts.yml` | Ansible inventory |
+| `ansible/vlans.yml` | Playbook that configures the VLANs and saves the config |
+| `ansible/verify.yml` | Playbook that checks for drift and unsaved config, without changing anything |
 | `.gitlab-ci.yml` | Pipeline definition |
 
 **IPAM scripts**
 
 | File | What it does |
 |---|---|
-| `config.py` | Loads the Nautobot URL and API token from `.env` |
-| `seed.py` | Creates the lab prefixes and VLANs |
-| `ScanNautobot.py` | Finds the next free /24 inside `10.10.0.0/16` and the next free VLAN ID |
-| `LinkVlan.py` | Links an existing VLAN to an existing prefix |
-| `DeleteVlan.py` | Deletes a VLAN after confirmation, unlinking its prefixes first |
-| `DeletePrefixes.py` | Removes duplicate prefixes of a lab request, keeping the first |
-| `Allocate.py` | First version, one request at a time. Replaced by `AllocateMany.py`, because each re-run reserves an extra gateway |
+| `scripts/config.py` | Loads the Nautobot URL and API token from `.env` |
+| `scripts/seed.py` | Creates the lab prefixes and VLANs |
+| `scripts/ScanNautobot.py` | Finds the next free /24 inside `10.10.0.0/16` and the next free VLAN ID |
+| `scripts/LinkVlan.py` | Links an existing VLAN to an existing prefix |
+| `scripts/DeleteVlan.py` | Deletes a VLAN after confirmation, unlinking its prefixes first |
+| `scripts/DeletePrefixes.py` | Removes duplicate prefixes of a lab request, keeping the first |
+| `scripts/Allocate.py` | First version, one request at a time. Replaced by `AllocateMany.py`, because each re-run reserves an extra gateway |
 
 ## Setup
 
@@ -88,16 +88,18 @@ You need a running Nautobot and a Nexus switch reachable over SSH.
    NXOS_USER=your_switch_user
    NXOS_PASSWORD=your_switch_password
    ```
-3. Set the address of your switch in `hosts.yml`.
+3. Set the address of your switch in `ansible/hosts.yml`.
 4. Seed the lab data:
    ```
-   python3 seed.py
+   python3 scripts/seed.py
    ```
-5. Register the VLANs that already exist on the switch in Nautobot, and list the ones that must never be removed in `REQUIRED_VLANS` (`ExportVlans.py`).
+5. Register the VLANs that already exist on the switch in Nautobot, and list the ones that must never be removed in `REQUIRED_VLANS` (`scripts/ExportVlans.py`).
 
 For the pipeline, use a GitLab runner with the `mac-lab` tag that can reach both Nautobot and the switch. Set the four variables above, plus `VENV_PATH`, as CI/CD variables. Mask the token and the password.
 
 ## Usage
+
+Run every command from the root of the repository.
 
 Request a network by adding it to `networks.yml`:
 
@@ -110,7 +112,7 @@ networks:
 Allocate it in Nautobot:
 
 ```
-$ python3 AllocateMany.py
+$ python3 scripts/AllocateMany.py
 Created VLAN 'APP_PROD' with VID 35
 Allocate 10.10.9.0/24 for 'app-prod'
 Reserved gateway 10.10.9.1/24 for 'app-prod'
@@ -119,7 +121,7 @@ Reserved gateway 10.10.9.1/24 for 'app-prod'
 Running it again changes nothing:
 
 ```
-$ python3 AllocateMany.py
+$ python3 scripts/AllocateMany.py
 VLAN 'APP_PROD' already exists with VID 35
 Prefix for 'app-prod' already exists: 10.10.9.0/24
 Gateway for 'app-prod' already exists: 10.10.9.1/24
@@ -131,10 +133,10 @@ The same steps work locally:
 
 ```
 set -a; source .env; set +a
-python3 ExportVlans.py
-ansible-playbook -i hosts.yml vlans.yml --check --diff -v
-ansible-playbook -i hosts.yml vlans.yml
-ansible-playbook -i hosts.yml verify.yml
+python3 scripts/ExportVlans.py
+ansible-playbook -i ansible/hosts.yml ansible/vlans.yml --check --diff -v
+ansible-playbook -i ansible/hosts.yml ansible/vlans.yml
+ansible-playbook -i ansible/hosts.yml ansible/verify.yml
 ```
 
 ## Design principles

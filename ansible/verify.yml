@@ -3,7 +3,7 @@
   gather_facts: false
 
   vars_files:
-   - vlans.json
+   - ../vlans.json
 
   tasks:
     - name:  Compare VLANs without changing anything

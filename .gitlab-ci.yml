@@ -13,8 +13,8 @@ default:
 validate:
   stage: validate
   script:
-    - python3 ExportVlans.py
-    - ansible-playbook -i hosts.yml vlans.yml --syntax-check
+    - python3 ./scripts/ExportVlans.py
+    - ansible-playbook -i ./ansible/hosts.yml ./ansible/vlans.yml --syntax-check
   artifacts:
     paths:
       - vlans.json
@@ -22,16 +22,16 @@ validate:
 plan:
   stage: plan
   script:
-    - ansible-playbook -i hosts.yml vlans.yml --check --diff -v
+    - ansible-playbook -i ./ansible/hosts.yml ./ansible/vlans.yml --check --diff -v
 
 apply:
   stage: apply
   script:
-    - ansible-playbook -i hosts.yml vlans.yml -v
+    - ansible-playbook -i ./ansible/hosts.yml ./ansible/vlans.yml -v
   when: manual
   allow_failure: false
 
 verify:
   stage: verify
   script:
-   - ansible-playbook -i hosts.yml verify.yml
+   - ansible-playbook -i ./ansible/hosts.yml ./ansible/verify.yml
