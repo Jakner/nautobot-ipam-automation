@@ -68,6 +68,7 @@ Later the switch was rebuilt from scratch, and the pipeline restored the eight m
 | `scripts/LinkVlan.py` | Links an existing VLAN to an existing prefix |
 | `scripts/DeleteVlan.py` | Deletes a VLAN after confirmation, unlinking its prefixes first |
 | `scripts/DeletePrefixes.py` | Removes duplicate prefixes of a lab request, keeping the first |
+| `scripts/CleanGateways.py` | Removes duplicate gateways, keeping the first of each network. Only lists them unless `--apply` is given |
 | `scripts/Allocate.py` | First version, one request at a time. Replaced by `AllocateMany.py`, because each re-run reserves an extra gateway |
 
 ## Setup
