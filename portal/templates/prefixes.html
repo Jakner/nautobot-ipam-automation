@@ -1,7 +1,8 @@
 <h1>Prefixes</h1>
 <table>
-  <tr><th>Prefix</th><th>Description</th></tr>
+  <tr><th>Prefix</th><th>Description</th><th>VLAN</th></tr>
   {% for p in prefixes %}
-  <tr><td>{{ p.prefix }}</td><td>{{ p.description }}</td></tr>
+  <tr><td>{{ p.prefix }}</td><td>{{ p.description }}</td>
+  <td>{% if p.vlan %}{{ p.vlan.vid }} - {{ p.vlan.name }}{% else %}-{% endif %}</td></tr>
   {% endfor %}
 </table>
