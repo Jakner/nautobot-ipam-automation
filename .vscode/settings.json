@@ -4,6 +4,7 @@
     "**/ansible/verify.yml": "ansible"
   },
   "ansible.lightspeed.enabled": false,
+  "files.insertFinalNewline":true,
   "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.analysis.extraPaths": ["scripts"]
 }

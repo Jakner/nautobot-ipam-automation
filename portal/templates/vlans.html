@@ -1,0 +1,7 @@
+<h1>VLANs</h1>
+<table>
+  <tr><th>VID</th><th>Name</th></tr>
+  {% for v in vlans %}
+  <tr><td>{{ v.vid }}</td><td>{{ v.name }}</td></tr>
+  {% endfor %}
+</table>
