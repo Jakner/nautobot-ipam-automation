@@ -1,0 +1,7 @@
+<h1>Prefixes</h1>
+<table>
+  <tr><th>Prefix</th><th>Description</th></tr>
+  {% for p in prefixes %}
+  <tr><td>{{ p.prefix }}</td><td>{{ p.description }}</td></tr>
+  {% endfor %}
+</table>
