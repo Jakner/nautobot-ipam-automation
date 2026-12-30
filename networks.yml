@@ -5,3 +5,17 @@ networks:
     vlan_name: DB_PROD
   - key: News
     vlan_name: NEWS
+  - key: mgmt
+    vlan_name: MGMT
+  - key: web
+    vlan_name: WEB
+  - key: backup
+    vlan_name: BKP
+  - key: app-loja
+    vlan_name: APP_LOJA
+  - key: rh
+    vlan_name: RH
+  - key: mkt
+    vlan_name: MKT
+  - key: exec
+    vlan_name: EXEC
