@@ -1,0 +1,9 @@
+{
+  "files.associations": {
+    "**/ansible/vlans.yml": "ansible",
+    "**/ansible/verify.yml": "ansible"
+  },
+  "ansible.lightspeed.enabled": false,
+  "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.analysis.extraPaths": ["scripts"]
+}

@@ -3,10 +3,10 @@
   gather_facts: false
 
   vars_files:
-   - ../vlans.json
+    - ../vlans.json
 
   tasks:
-    - name:  Compare VLANs without changing anything
+    - name: Compare VLANs without changing anything
       cisco.nxos.nxos_vlans:
         config: "{{ vlans }}"
         state: overridden
@@ -29,8 +29,8 @@
 
     - name: Fail if the config was not saved
       vars:
-        running: "{{ configs.stdout_lines[0] | reject ('match', '^!') | list }}"
-        startup: "{{ configs.stdout_lines[1] | reject ('match', '^!') | list }}"
+        running: "{{ configs.stdout_lines[0] | reject('match', '^!') | list }}"
+        startup: "{{ configs.stdout_lines[1] | reject('match', '^!') | list }}"
       ansible.builtin.assert:
         that:
           - running == startup
