@@ -15,6 +15,7 @@ validate:
   script:
     - python3 ./scripts/ExportVlans.py
     - ansible-playbook -i ./ansible/hosts.yml ./ansible/vlans.yml --syntax-check
+    - ansible-lint --offline ./ansible/vlans.yml ./ansible/verify.yml
   artifacts:
     paths:
       - vlans.json
@@ -34,4 +35,4 @@ apply:
 verify:
   stage: verify
   script:
-   - ansible-playbook -i ./ansible/hosts.yml ./ansible/verify.yml
+    - ansible-playbook -i ./ansible/hosts.yml ./ansible/verify.yml
