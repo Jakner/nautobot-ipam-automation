@@ -1,0 +1,10 @@
+<h1>Request a network</h1>
+<form method="post">
+  <label>Key <input name="key" required></label>
+  <label>VLAN name <input name="vlan_name" required></label>
+  <button>Request</button>
+</form>
+{% if error %}<p>Error: {{ error }}</p>{% endif %}
+{% if result %}
+<p>{{ result.prefix.prefix }} | VLAN {{ result.vlan.vid }} - {{ result.vlan.name }} | Gateway {{ result.gateway.address }}</p>
+{% endif %}
